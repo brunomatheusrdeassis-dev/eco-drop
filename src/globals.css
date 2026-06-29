@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Animação que faz a "cobra" percorrer as bordas */
+  @keyframes snake-movement {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Container principal que receberá o efeito */
+  .animate-led-border {
+    position: relative;
+    padding: 4px; /* Espessura da borda da cobra */
+    background: #1e3a8a; /* Cor de fundo da borda escura (Azul Marinho) quando a cobra não passou */
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  /* A "Cobra de Água" brilhante que rotaciona */
+  .animate-led-border::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: -50%; /* Garante tamanho suficiente para cobrir os cantos na rotação */
+    
+    /* Gradiente cônico simulando a cobra: 
+       Começa transparente, ganha um corpo azul claro/ciano brilhante e termina na cabeça */
+    background: conic-gradient(
+      transparent 60%,
+      #3b82f6 75%,    /* Azul Royal (Meio do corpo) */
+      #06b6d4 90%,    /* Ciano Brilhante / Cor da água (Cabeça da cobra) */
+      transparent 90% /* Corte seco para definir a cabeça */
+    );
+    
+    animation: snake-movement 4s linear infinite; /* 4 segundos para dar a volta completa */
+  }
+
+  /* Elemento interno que esconde o meio do gradiente, deixando só a borda visível */
+  .animate-led-border::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4px; /* Deve ser igual ao padding do container para a borda ficar perfeita */
+    background: white; /* Cor interna (ajuste se o fundo do seu card for outro) */
+    border-radius: inherit; /* Copia o arredondamento do elemento pai */
+  }
+}
